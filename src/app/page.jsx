@@ -1,10 +1,49 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import Image from 'next/image';
 import { Home, Menu, X, Phone, Mail, MapPin, Facebook, Instagram, Linkedin, MessageCircle, Youtube } from 'lucide-react';
 
 const DopDopLanding = () => {
   const [menuOpen, setMenuOpen] = useState(false);
-  
+  const [activeSection, setActiveSection] = useState('');
+  const observerRef = useRef(null);
+
+  const navItems = [
+    { id: 'quienes-somos', label: 'Quiénes Somos' },
+    { id: 'venta', label: 'Venta' },
+    { id: 'arriendo', label: 'Arriendo' },
+    { id: 'tasacion', label: 'Tasación' },
+    { id: 'administracion', label: 'Administración' },
+    { id: 'contacto', label: 'Contacto' }
+  ];
+
+  useEffect(() => {
+    const sectionIds = navItems.map((item) => item.id);
+
+    const handleIntersect = (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveSection(entry.target.id);
+        }
+      });
+    };
+
+    observerRef.current = new IntersectionObserver(handleIntersect, {
+      root: null,
+      rootMargin: '-40% 0px -55% 0px',
+      threshold: 0,
+    });
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observerRef.current.observe(el);
+    });
+
+    return () => {
+      if (observerRef.current) observerRef.current.disconnect();
+    };
+  }, []);
+
   // Environment variables simulation
   const WHATSAPP_NUMBER = '56912345678'; // Replace with actual number
   const EMAIL = 'contacto@dopdop.cl';
@@ -25,24 +64,15 @@ const DopDopLanding = () => {
     window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`;
   };
 
-  const navItems = [
-    { id: 'quienes-somos', label: 'Quiénes Somos' },
-    { id: 'venta', label: 'Venta' },
-    { id: 'arriendo', label: 'Arriendo' },
-    { id: 'tasacion', label: 'Tasación' },
-    { id: 'administracion', label: 'Administración' },
-    { id: 'contacto', label: 'Contacto' }
-  ];
-
   return (
     <div className="min-h-screen bg-white">
       {/* Header / Navbar */}
-      <header className="fixed top-0 w-full bg-black/95 backdrop-blur-sm z-50 border-b border-gray-800">
+      <header className="glass-surface fixed top-0 w-full bg-black/95 backdrop-blur-sm z-50 border-b border-gray-800">
         <div className="container mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             {/* Logo */}
             <div className="flex items-center space-x-2">
-              <Home className="w-7 h-7" style={{ color: '#010194' }} />
+              <Home className="w-7 h-7" style={{ color: 'var(--color-brand)' }} />
               <span className="text-white text-2xl font-bold">DopDop</span>
             </div>
 
@@ -52,8 +82,13 @@ const DopDopLanding = () => {
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className="text-gray-300 hover:text-white transition-colors duration-200 font-medium"
-                  style={{ ':hover': { color: '#010194' } }}
+                  aria-current={activeSection === item.id ? 'page' : undefined}
+                  className={`transition-colors duration-200 font-medium pb-1 ${
+                    activeSection === item.id
+                      ? 'text-white border-b-2'
+                      : 'text-gray-300 hover:text-white'
+                  }`}
+                  style={activeSection === item.id ? { borderBottomColor: 'var(--color-brand)' } : {}}
                 >
                   {item.label}
                 </button>
@@ -72,7 +107,7 @@ const DopDopLanding = () => {
 
           {/* Mobile Menu */}
           {menuOpen && (
-            <div className="md:hidden mt-4 pb-4 border-t border-gray-800 pt-4">
+            <div className="md:hidden mt-4 pb-4 border-t border-gray-800 pt-4 mobile-menu-enter">
               {navItems.map((item) => (
                 <button
                   key={item.id}
@@ -88,14 +123,16 @@ const DopDopLanding = () => {
       </header>
 
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+      <section id="inicio" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
         {/* Background Image with Gradient Overlay */}
         <div className="absolute inset-0 z-0">
-          <img
-            // src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1920&q=80"
+          <Image
             src="/santiago-portada.jpg"
-            alt="Modern house"
-            className="w-full h-full object-cover"
+            alt="Vista de Santiago de Chile — DopDop Corredora de Propiedades"
+            fill
+            priority
+            className="object-cover"
+            sizes="100vw"
           />
           <div className="absolute inset-0 bg-linear-to-r from-black/80 via-black/60 to-transparent"></div>
           <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, rgba(1,1,148,0.3) 0%, rgba(0,0,0,0.7) 100%)' }}></div>
@@ -103,14 +140,30 @@ const DopDopLanding = () => {
 
         {/* Hero Content */}
         <div className="container mx-auto px-6 z-10 text-white">
-          <div className="max-w-3xl">
-            <h1 className="text-6xl md:text-8xl font-bold mb-4">DopDop</h1>
-            <h2 className="text-3xl md:text-5xl font-light mb-8" >
-              Don't OverPay / No Pagues de más
+          <div className="max-w-3xl animate-fade-up">
+            <h1 className="font-bold mb-4" style={{ fontSize: 'var(--text-hero)' }}>DopDop</h1>
+            <h2 className="font-light mb-8" style={{ fontSize: 'var(--text-h1)' }}>
+              Don&apos;t OverPay / No Pagues de más
             </h2>
             <p className="text-xl md:text-2xl text-gray-200 leading-relaxed">
               Nuestro compromiso principal es proteger tu patrimonio a través de la eficiencia
             </p>
+            <div className="flex flex-col sm:flex-row gap-4 mt-8">
+              <button
+                onClick={() => handleWhatsApp('Hola, me gustaría obtener más información sobre DopDop')}
+                className="flex items-center justify-center gap-2 px-8 py-4 text-white font-semibold rounded-lg hover:opacity-90 transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                style={{ backgroundColor: 'var(--color-brand)', outlineColor: 'var(--color-brand)' }}
+              >
+                <MessageCircle className="w-5 h-5" />
+                Hablar con un experto
+              </button>
+              <button
+                onClick={() => scrollToSection('servicios')}
+                className="flex items-center justify-center gap-2 px-8 py-4 bg-white/10 text-white font-semibold rounded-lg border border-white/30 hover:bg-white/20 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Ver servicios
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -123,12 +176,46 @@ const DopDopLanding = () => {
             <p className="text-lg md:text-xl text-gray-700 leading-relaxed">
               Somos la primera corredora de propiedades Low-Cost de Chile. Nacimos para terminar con las comisiones del 2%, 10% y 50% que hoy no tienen justificación técnica. En DopDop utilizamos tecnología de vanguardia para eliminar ineficiencias y traspasar ese ahorro directamente a nuestros clientes. <span className="font-bold">No cobramos barato, cobramos lo justo.</span>
             </p>
+            {/* Tabla de comparación — PR 3 */}
+            <div className="mt-12 overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr>
+                    <th className="py-3 px-4 bg-gray-100 text-gray-600 font-semibold text-sm uppercase tracking-wide border-b-2 border-gray-200">Servicio</th>
+                    <th className="py-3 px-4 bg-gray-100 text-gray-600 font-semibold text-sm uppercase tracking-wide border-b-2 border-gray-200 text-center">Corredora Tradicional</th>
+                    <th className="py-3 px-4 text-white font-semibold text-sm uppercase tracking-wide border-b-2 text-center" style={{ backgroundColor: 'var(--color-brand)', borderBottomColor: 'var(--color-brand-hover)' }}>DopDop</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-b border-gray-100">
+                    <td className="py-3 px-4 text-gray-700 font-medium">Venta de propiedad</td>
+                    <td className="py-3 px-4 text-gray-500 text-center">2% del valor (100 UF en prop. de 5.000 UF)</td>
+                    <td className="py-3 px-4 text-center font-semibold" style={{ color: 'var(--color-brand)' }}>60 UF fijas</td>
+                  </tr>
+                  <tr className="border-b border-gray-100 bg-gray-50">
+                    <td className="py-3 px-4 text-gray-700 font-medium">Arriendo</td>
+                    <td className="py-3 px-4 text-gray-500 text-center">50–100% del primer mes</td>
+                    <td className="py-3 px-4 text-center font-semibold" style={{ color: 'var(--color-brand)' }}>15 UF fijas</td>
+                  </tr>
+                  <tr className="border-b border-gray-100">
+                    <td className="py-3 px-4 text-gray-700 font-medium">Administración mensual</td>
+                    <td className="py-3 px-4 text-gray-500 text-center">8–10% del arriendo mensual</td>
+                    <td className="py-3 px-4 text-center font-semibold" style={{ color: 'var(--color-brand)' }}>1,5 UF fijas</td>
+                  </tr>
+                  <tr>
+                    <td className="py-3 px-4 text-gray-700 font-medium">Comisión al comprador/arrendatario</td>
+                    <td className="py-3 px-4 text-gray-500 text-center">Sí (hasta 2%)</td>
+                    <td className="py-3 px-4 text-center font-bold" style={{ color: 'var(--color-success)' }}>0%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Nuestros Servicios Title */}
-      <section className="py-12 bg-gray-50">
+      <section id="servicios" className="py-12 bg-gray-50">
         <div className="container mx-auto px-6 text-center">
           <h2 className="text-4xl md:text-5xl font-bold text-black">Nuestros Servicios</h2>
         </div>
@@ -138,7 +225,7 @@ const DopDopLanding = () => {
       <section id="venta" className="py-20 bg-white">
         <div className="container mx-auto px-6">
           <div className="max-w-5xl mx-auto">
-            <h3 className="text-3xl md:text-4xl font-bold mb-8" style={{ color: '#010194' }}>
+            <h3 className="text-3xl md:text-4xl font-bold mb-8" style={{ color: 'var(--color-brand)' }}>
               Venta de Propiedades (Plan Propiedades)
             </h3>
             
@@ -151,7 +238,7 @@ const DopDopLanding = () => {
               <ServiceItem text="Nuestros valores incluyen IVA" bold />
             </div>
 
-            <div className="bg-linear-to-r from-blue-50 to-blue-100 border-l-4 p-6 mb-8 rounded-r-lg" style={{ borderLeftColor: '#010194' }}>
+            <div className="bg-linear-to-r from-blue-50 to-blue-100 border-l-4 p-6 mb-8 rounded-r-lg" style={{ borderLeftColor: 'var(--color-border-brand)', transform: 'translateX(var(--offset-human-sm))' }}>
               <p className="text-lg font-semibold text-gray-800">
                 En una propiedad de 5.000 UF, ahorras 40 UF con nosotros comparado con el 2% tradicional
               </p>
@@ -161,7 +248,7 @@ const DopDopLanding = () => {
               <button
                 onClick={() => handleWhatsApp('Hola, me interesa el Plan de Venta de Propiedades')}
                 className="flex items-center justify-center gap-2 px-8 py-4 text-white font-semibold rounded-lg hover:opacity-90 transition-opacity"
-                style={{ backgroundColor: '#010194' }}
+                style={{ backgroundColor: 'var(--color-brand)' }}
               >
                 <MessageCircle className="w-5 h-5" />
                 Contactar por WhatsApp
@@ -182,7 +269,7 @@ const DopDopLanding = () => {
       <section id="arriendo" className="py-20 bg-gray-50">
         <div className="container mx-auto px-6">
           <div className="max-w-5xl mx-auto">
-            <h3 className="text-3xl md:text-4xl font-bold mb-6" style={{ color: '#010194' }}>
+            <h3 className="text-3xl md:text-4xl font-bold mb-6" style={{ color: 'var(--color-brand)' }}>
               Arriendo de Propiedades
             </h3>
             <p className="text-xl text-gray-700 mb-8">
@@ -197,7 +284,7 @@ const DopDopLanding = () => {
               <ServiceItem text="Nuestros valores incluyen IVA." bold />
             </div>
 
-            <div className="bg-linear-to-r from-blue-50 to-blue-100 border-l-4 p-6 mb-8 rounded-r-lg" style={{ borderLeftColor: '#010194' }}>
+            <div className="bg-linear-to-r from-blue-50 to-blue-100 border-l-4 p-6 mb-8 rounded-r-lg" style={{ borderLeftColor: 'var(--color-border-brand)', transform: 'translateX(var(--offset-human-sm))' }}>
               <p className="text-lg font-semibold text-gray-800">
                 Al no cobrar comisión al arrendatario, atraemos a 3 veces más interesados. Esto te permite ser mucho más exigente en la evaluación de antecedentes y encontrar al arrendatario ideal más rápido.
               </p>
@@ -207,7 +294,7 @@ const DopDopLanding = () => {
               <button
                 onClick={() => handleWhatsApp('Hola, me interesa el Plan de Arriendo')}
                 className="flex items-center justify-center gap-2 px-8 py-4 text-white font-semibold rounded-lg hover:opacity-90 transition-opacity"
-                style={{ backgroundColor: '#010194' }}
+                style={{ backgroundColor: 'var(--color-brand)' }}
               >
                 <MessageCircle className="w-5 h-5" />
                 Contactar por WhatsApp
@@ -228,7 +315,7 @@ const DopDopLanding = () => {
       <section id="tasacion" className="py-20 bg-white">
         <div className="container mx-auto px-6">
           <div className="max-w-5xl mx-auto">
-            <h3 className="text-3xl md:text-4xl font-bold mb-6" style={{ color: '#010194' }}>
+            <h3 className="text-3xl md:text-4xl font-bold mb-6" style={{ color: 'var(--color-brand)' }}>
               Tasación Inteligente
             </h3>
             <p className="text-xl text-gray-700 mb-8">
@@ -242,10 +329,27 @@ const DopDopLanding = () => {
               <ServiceItem text="Nuestros valores incluyen IVA." bold />
             </div>
 
-            <div className="bg-linear-to-r from-blue-50 to-blue-100 border-l-4 p-6 rounded-r-lg" style={{ borderLeftColor: '#010194' }}>
+            <div className="bg-linear-to-r from-blue-50 to-blue-100 border-l-4 p-6 rounded-r-lg" style={{ borderLeftColor: 'var(--color-border-brand)', transform: 'translateX(var(--offset-human-sm))' }}>
               <p className="text-lg font-semibold text-gray-800">
-                No adivinamos el precio de tu propiedad. Usamos tecnología para encontrar el 'sweet spot' (punto óptimo) que maximiza tu ganancia sin castigar la velocidad de cierre.
+                No adivinamos el precio de tu propiedad. Usamos tecnología para encontrar el &apos;sweet spot&apos; (punto óptimo) que maximiza tu ganancia sin castigar la velocidad de cierre.
               </p>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-4 mt-8">
+              <button
+                onClick={() => handleWhatsApp('Hola, me interesa el servicio de Tasación Inteligente')}
+                className="flex items-center justify-center gap-2 px-8 py-4 text-white font-semibold rounded-lg hover:opacity-90 transition-opacity"
+                style={{ backgroundColor: 'var(--color-brand)' }}
+              >
+                <MessageCircle className="w-5 h-5" />
+                Contactar por WhatsApp
+              </button>
+              <button
+                onClick={() => handleEmail('Consulta: Tasación Inteligente')}
+                className="flex items-center justify-center gap-2 px-8 py-4 bg-black text-white font-semibold rounded-lg hover:bg-gray-800 transition-colors"
+              >
+                <Mail className="w-5 h-5" />
+                Enviar Email
+              </button>
             </div>
           </div>
         </div>
@@ -255,7 +359,7 @@ const DopDopLanding = () => {
       <section id="administracion" className="py-20 bg-gray-50">
         <div className="container mx-auto px-6">
           <div className="max-w-5xl mx-auto">
-            <h3 className="text-3xl md:text-4xl font-bold mb-6" style={{ color: '#010194' }}>
+            <h3 className="text-3xl md:text-4xl font-bold mb-6" style={{ color: 'var(--color-brand)' }}>
               Administración de Propiedades
             </h3>
             <p className="text-xl text-gray-700 mb-8">
@@ -272,7 +376,7 @@ const DopDopLanding = () => {
               <ServiceItem text="Nuestros valores incluyen IVA." bold />
             </div>
 
-            <div className="bg-linear-to-r from-blue-50 to-blue-100 border-l-4 p-6 mb-8 rounded-r-lg" style={{ borderLeftColor: '#010194' }}>
+            <div className="bg-linear-to-r from-blue-50 to-blue-100 border-l-4 p-6 mb-8 rounded-r-lg" style={{ borderLeftColor: 'var(--color-border-brand)', transform: 'translateX(var(--offset-human-sm))' }}>
               <p className="text-lg font-semibold text-gray-800">
                 ¿Por qué pagar más si tu propiedad vale más? En el modelo tradicional, si tu arriendo sube, tu corredor gana más. En DopDop el esfuerzo es el mismo, por eso el precio es el mismo: 1,5 UF siempre. Sin porcentajes, sin sorpresas.
               </p>
@@ -282,7 +386,7 @@ const DopDopLanding = () => {
               <button
                 onClick={() => handleWhatsApp('Hola, me interesa el Plan de Administración')}
                 className="flex items-center justify-center gap-2 px-8 py-4 text-white font-semibold rounded-lg hover:opacity-90 transition-opacity"
-                style={{ backgroundColor: '#010194' }}
+                style={{ backgroundColor: 'var(--color-brand)' }}
               >
                 <MessageCircle className="w-5 h-5" />
                 Contactar por WhatsApp
@@ -312,7 +416,7 @@ const DopDopLanding = () => {
               <button
                 onClick={() => handleWhatsApp('Hola, me gustaría obtener más información sobre DopDop')}
                 className="flex items-center justify-center gap-2 px-8 py-4 text-white font-semibold rounded-lg hover:opacity-90 transition-opacity"
-                style={{ backgroundColor: '#010194' }}
+                style={{ backgroundColor: 'var(--color-brand)' }}
               >
                 <MessageCircle className="w-5 h-5" />
                 Conversemos por WhatsApp
@@ -332,7 +436,7 @@ const DopDopLanding = () => {
       {/* Footer */}
       <footer className="bg-slate-950 text-gray-400 py-12">
         <div className="container mx-auto px-6">
-          <div className="grid md:grid-cols-4 gap-8 mb-8">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
             {/* About */}
             <div>
               <div className="flex items-center space-x-2 mb-4">
@@ -386,22 +490,22 @@ const DopDopLanding = () => {
             <div>
               <h4 className="text-white font-bold mb-4">Síguenos en:</h4>
               <div className="flex flex-wrap gap-4">
-                <a href="#" className="hover:text-white transition-colors" aria-label="Facebook">
+                <a href="#" aria-disabled="true" tabIndex={-1} className="hover:text-white transition-colors" aria-label="Facebook">
                   <Facebook className="w-6 h-6" />
                 </a>
-                <a href="#" className="hover:text-white transition-colors" aria-label="Instagram">
+                <a href="#" aria-disabled="true" tabIndex={-1} className="hover:text-white transition-colors" aria-label="Instagram">
                   <Instagram className="w-6 h-6" />
                 </a>
-                <a href="#" className="hover:text-white transition-colors" aria-label="LinkedIn">
+                <a href="#" aria-disabled="true" tabIndex={-1} className="hover:text-white transition-colors" aria-label="LinkedIn">
                   <Linkedin className="w-6 h-6" />
                 </a>
                 <a href={`https://wa.me/${WHATSAPP_NUMBER}`} className="hover:text-white transition-colors" aria-label="WhatsApp">
                   <MessageCircle className="w-6 h-6" />
                 </a>
-                <a href="#" className="hover:text-white transition-colors" aria-label="YouTube">
+                <a href="#" aria-disabled="true" tabIndex={-1} className="hover:text-white transition-colors" aria-label="YouTube">
                   <Youtube className="w-6 h-6" />
                 </a>
-                <a href="#" className="hover:text-white transition-colors" aria-label="TikTok">
+                <a href="#" aria-disabled="true" tabIndex={-1} className="hover:text-white transition-colors" aria-label="TikTok">
                   <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
                   </svg>
@@ -421,7 +525,7 @@ const DopDopLanding = () => {
 
 const ServiceItem = ({ text, bold = false }) => (
   <div className="flex items-start gap-3">
-    <span className="text-green-500 mt-1">✓</span>
+    <span className="mt-1" style={{ color: 'var(--color-success)' }}>✓</span>
     <p className={`text-gray-700 ${bold ? 'font-semibold' : ''}`}>{text}</p>
   </div>
 );
