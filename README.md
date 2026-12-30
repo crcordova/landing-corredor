@@ -73,17 +73,19 @@ En `.env.local` (no subir a git con datos reales):
 
 No dejar teléfonos o correos falsos en el código: siempre via `.env.local` o `src/lib/site.js`.
 
-## Precios (fuente: Instagram @godopdop, IVA incluido)
+## Precios (fuente: precios.md, 29 dic 2026)
 
-| Tipo | Venta | Arriendo |
-| --- | --- | --- |
-| Hogar | 238 UF | 23,8 UF/mes |
-| Comercial | 357 UF | 35,7 UF/mes |
-| Industrial | 416,5 UF | 41,65 UF/mes |
+Totales con IVA incluido (bruto); el neto aparece en letra pequeña en las tablas:
 
+| Tipo | Venta (total) | Arriendo (total) | Activación venta | Activación arriendo |
+| --- | --- | --- | --- | --- |
+| Hogar | 238 UF | 23,8 UF | 11,9 UF | 2,38 UF |
+| Comercial | 357 UF | 35,7 UF | 17,85 UF | 3,57 UF |
+| Industrial | 416,5 UF | 41,65 UF | 20,825 UF | 4,165 UF |
+
+- La activación **se descuenta de la tarifa total al cierre**: no es un costo adicional (mensaje clave en todas las páginas de precios).
 - Administración: 1,5 UF mensuales fijas. Tasación: incluida en todos los planes.
-- Aplica un valor mínimo de propiedad.
-- Ubicación de los valores en el código: `src/lib/site.js` (`precios`). Cambiarlos ahí actualiza todas las páginas.
+- Ubicación de los valores en el código: `src/lib/site.js` (`precios`, con `neto` y `bruto` por tipo). Cambiarlos ahí actualiza todas las páginas, tablas y JSON-LD.
 - El ejemplo de ahorro del plan de venta usa 20.000 UF como propiedad de referencia (2% = 400 UF vs tarifa fija).
 
 ## Cómo publicar una propiedad del catálogo
@@ -113,8 +115,8 @@ Agregar la entrada a `src/data/publicaciones.json` con `slug`, `titulo`, `fecha`
 
 Contenido y negocio:
 
-- [ ] Aprobación final de precios por Hugo antes de publicar (valores actuales: los del IG, marcados en `src/lib/site.js`).
-- [ ] Confirmar con Hugo la administración por 1,5 UF y el 0% de comisión para quien compra o arrienda.
+- [x] Precios actualizados según `precios.md` (29 dic 2026): totales con IVA incluido + cobros de activación descontados del total.
+- [ ] Confirmar con Hugo la administración por 1,5 UF y el 0% de comisión para quien compra o arrienda (no vienen en `precios.md`).
 - [ ] Definir e indicar el valor mínimo de propiedad (texto genérico en las tablas de precios).
 - [ ] Validar el horario de atención en `/contacto` (hoy: lunes a viernes, 9:00 a 19:00).
 - [ ] Revisar el teléfono de WhatsApp en `.env.local` (hoy: 56971234567).

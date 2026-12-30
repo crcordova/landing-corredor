@@ -22,8 +22,12 @@ const jsonLd = {
   offers: {
     "@type": "Offer",
     priceCurrency: "CLF",
-    price: precios.arriendo[0].uf,
-    priceSpecification: { "@type": "PriceSpecification", description: "Tarifa fija en UF según tipo de propiedad, IVA incluido" },
+    price: precios.arriendo[0].bruto,
+    priceSpecification: {
+      "@type": "PriceSpecification",
+      description:
+        "Tarifa fija en UF según tipo de propiedad, IVA incluido. Se activa con un cobro de 2,38 a 4,165 UF según tipo, que se descuenta de la tarifa total al cierre.",
+    },
   },
 };
 
@@ -73,9 +77,11 @@ export default function Arriendo() {
             <h2 className="text-2xl md:text-3xl font-semibold tracking-tight mb-8">
               Precio fijo
             </h2>
-            <TablaPrecios precios={precios.arriendo} servicio="arriendo" />
+            <TablaPrecios precios={precios.arriendo} activacion={precios.activacionArriendo} servicio="arriendo" />
             <p className="mt-6 text-sm texto-sec leading-relaxed">
-              Un solo pago por cada arriendo cerrado, sin porcentajes sobre la
+              Cómo funciona: activas el plan con el cobro de activación y al
+              cierre pagas el total, ya con la activación descontada. Un solo
+              pago por cada arriendo cerrado, en UF, sin porcentajes sobre la
               renta mensual.
             </p>
           </div>

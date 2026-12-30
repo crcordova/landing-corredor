@@ -22,8 +22,12 @@ const jsonLd = {
   offers: {
     "@type": "Offer",
     priceCurrency: "CLF",
-    price: precios.venta[0].uf,
-    priceSpecification: { "@type": "PriceSpecification", description: "Tarifa fija en UF según tipo de propiedad, IVA incluido" },
+    price: precios.venta[0].bruto,
+    priceSpecification: {
+      "@type": "PriceSpecification",
+      description:
+        "Tarifa fija en UF según tipo de propiedad, IVA incluido. Se activa con un cobro de 11,9 a 20,825 UF según tipo, que se descuenta de la tarifa total al cierre.",
+    },
   },
 };
 
@@ -72,11 +76,13 @@ export default function Venta() {
             <h2 className="text-2xl md:text-3xl font-semibold tracking-tight mb-8">
               Precio fijo
             </h2>
-            <TablaPrecios precios={precios.venta} servicio="venta" />
+            <TablaPrecios precios={precios.venta} activacion={precios.activacionVenta} servicio="venta" />
             <p className="mt-6 text-sm texto-sec leading-relaxed">
-              Compara: con la comisión tradicional del 2%, vender una propiedad
-              de 20.000 UF cuesta 400 UF. Con DopDop el precio es fijo y no
-              cambia con el valor de la venta.
+              Cómo funciona: activas el plan con el cobro de activación y al
+              cierre pagas el total, ya con la activación descontada. En UF,
+              sin porcentajes. Compara: con la comisión tradicional del 2%,
+              vender una propiedad de 20.000 UF cuesta 400 UF. Con DopDop el
+              precio es fijo y no cambia con el valor de la venta.
             </p>
           </div>
         </div>

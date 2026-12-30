@@ -11,6 +11,7 @@
       { "tipo": "p", "texto": "Las corredoras tradicionales cobran un porcentaje del valor de la venta, habitualmente 2% a 5%. Con una propiedad de 20.000 UF, eso significa entre 400 y 1.000 UF. Y aquí está el problema: el trabajo de vender no cambia con el valor. Publicar, filtrar interesados, coordinar visitas y acompañar la escritura es el mismo proceso para una propiedad de 5.000 UF que para una de 50.000." },
       { "tipo": "h2", "texto": "El modelo de precio fijo" },
       { "tipo": "p", "texto": "En DopDop cobramos una tarifa fija en UF según el tipo de propiedad, con IVA incluido: 238 UF para hogar (casas y departamentos), 357 UF para comercial (oficinas, locales y bodegas) y 416,5 UF para industrial (terrenos, sitios e industria). Aplica un valor mínimo de propiedad." },
+      { "tipo": "p", "texto": "Para activar el plan se paga un cobro pequeño de entrada (11,9 UF en hogar, 17,85 UF en comercial y 20,825 UF en industrial, con IVA incluido) que se descuenta de la tarifa total al cierre: la activación no es un costo adicional." },
       { "tipo": "p", "texto": "La cuenta es simple: a mayor valor de la propiedad, mayor es el ahorro frente a la comisión porcentual. Además, quien compra no paga comisión, lo que aumenta los interesados y acelera la venta." },
       { "tipo": "h2", "texto": "Qué deberías incluir en el precio" },
       { "tipo": "ul", "items": [
@@ -34,7 +35,7 @@
       { "tipo": "h2", "texto": "El efecto de la comisión en la demanda" },
       { "tipo": "p", "texto": "Para un postulante, una comisión de un arriendo completo equivale a un mes extra pagado por adelantado. Muchos simplemente descartan esas propiedades y postulan solo a las que no cobran comisión. Menos postulantes significa menos opciones para elegir, y menos exigencia posible sobre antecedentes." },
       { "tipo": "h2", "texto": "Cómo funciona el modelo DopDop" },
-      { "tipo": "p", "texto": "En DopDop quien arrienda no paga comisión. El propietario paga una tarifa fija por el servicio: 23,8 UF para hogares, 35,7 UF para comercial y 41,65 UF para industrial, con IVA incluido. Al eliminar el costo del lado del postulante, tu propiedad compite con un atractivo directo: sin comisión de entrada." },
+      { "tipo": "p", "texto": "En DopDop quien arrienda no paga comisión. El propietario paga una tarifa fija por el servicio: 23,8 UF para hogares, 35,7 UF para comercial y 41,65 UF para industrial, con IVA incluido. Para activar el plan se paga un cobro pequeño (2,38 a 4,165 UF según tipo) que se descuenta de la tarifa total al cierre. Al eliminar el costo del lado del postulante, tu propiedad compite con un atractivo directo: sin comisión de entrada." },
       { "tipo": "ul", "items": [
         "Más postulantes para elegir",
         "Evaluación de riesgo más exigente: análisis de antecedentes financieros y comerciales",

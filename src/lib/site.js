@@ -25,20 +25,37 @@ export function whatsappHref(mensaje) {
 }
 
 export const precios = {
-  // PRECIOS PENDIENTES DE APROBACIÓN DE HUGO: no cambiar sin confirmar.
+  // FUENTE: precios.md (29 dic 2026). Bruto = con IVA incluido; neto = sin IVA.
+  // Aplica un valor mínimo de propiedad. Administración y 0% de comisión
+  // al comprador/arrendatario: pendiente de confirmación de Hugo.
   venta: [
-    { tipo: 'Hogar', detalle: 'Casas y departamentos', uf: 238 },
-    { tipo: 'Comercial', detalle: 'Oficinas, locales y bodegas', uf: 357 },
-    { tipo: 'Industrial', detalle: 'Terrenos, sitios e industria', uf: 416.5 },
+    { tipo: 'Hogar', detalle: 'Casas y departamentos', neto: 200, bruto: 238 },
+    { tipo: 'Comercial', detalle: 'Oficinas, locales y bodegas', neto: 300, bruto: 357 },
+    { tipo: 'Industrial', detalle: 'Terrenos, sitios e industria', neto: 350, bruto: 416.5 },
+  ],
+  activacionVenta: [
+    { tipo: 'Hogar', neto: 10, bruto: 11.9 },
+    { tipo: 'Comercial', neto: 15, bruto: 17.85 },
+    { tipo: 'Industrial', neto: 17.5, bruto: 20.825 },
   ],
   arriendo: [
-    { tipo: 'Hogar', detalle: 'Casas y departamentos', uf: 23.8 },
-    { tipo: 'Comercial', detalle: 'Oficinas, locales y bodegas', uf: 35.7 },
-    { tipo: 'Industrial', detalle: 'Terrenos, sitios e industria', uf: 41.65 },
+    { tipo: 'Hogar', detalle: 'Casas y departamentos', neto: 20, bruto: 23.8 },
+    { tipo: 'Comercial', detalle: 'Oficinas, locales y bodegas', neto: 30, bruto: 35.7 },
+    { tipo: 'Industrial', detalle: 'Terrenos, sitios e industria', neto: 35, bruto: 41.65 },
+  ],
+  activacionArriendo: [
+    { tipo: 'Hogar', neto: 2, bruto: 2.38 },
+    { tipo: 'Comercial', neto: 3, bruto: 3.57 },
+    { tipo: 'Industrial', neto: 3.5, bruto: 4.165 },
   ],
   administracion: { uf: 1.5, periodo: 'mensual' },
   tasacion: 'Incluida sin costo en todos nuestros planes',
 };
+
+// Formatea UF al estilo chileno: 11.9 -> "11,9", 238 -> "238".
+export function uf(n) {
+  return new Intl.NumberFormat('es-CL', { maximumFractionDigits: 3 }).format(n);
+}
 
 export const pasos = [
   {

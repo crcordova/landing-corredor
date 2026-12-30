@@ -6,8 +6,10 @@ DopDop (dopdop.cl) es una corredora de propiedades chilena que cobra una tarifa 
 
 ## Servicios y precios fijos (UF, IVA incluido, aplica valor mínimo de propiedad)
 
-- Venta de propiedades: Hogar 238 UF, Comercial 357 UF, Industrial 416,5 UF.
-- Arriendo de propiedades: Hogar 23,8 UF, Comercial 35,7 UF, Industrial 41,65 UF. Quien arrienda no paga comisión.
+- Venta de propiedades: Hogar 238 UF, Comercial 357 UF, Industrial 416,5 UF (totales con IVA incluido).
+- Activación venta: Hogar 11,9 UF, Comercial 17,85 UF, Industrial 20,825 UF. La activación se descuenta de la tarifa total al cierre, no es un costo adicional.
+- Arriendo de propiedades: Hogar 23,8 UF, Comercial 35,7 UF, Industrial 41,65 UF (totales con IVA incluido). Quien arrienda no paga comisión.
+- Activación arriendo: Hogar 2,38 UF, Comercial 3,57 UF, Industrial 4,165 UF, descontada del total al cierre.
 - Administración de propiedades: 1,5 UF mensuales fijas.
 - Tasación de propiedades: incluida sin costo en todos los planes.
 
@@ -35,5 +37,6 @@ DopDop (dopdop.cl) es una corredora de propiedades chilena que cobra una tarifa 
 
 - ¿Cobran comisión por porcentaje? No. Tarifa fija en UF por tipo de propiedad.
 - ¿Quién paga la comisión? Solo el propietario, con tarifa fija. Quien compra o arrienda no paga comisión.
+- ¿Qué es la activación? Un pago inicial (11,9 a 20,825 UF en venta, 2,38 a 4,165 UF en arriendo, IVA incluido) que se descuenta de la tarifa total al cierre: no es un costo adicional.
 - ¿Cuánto cuesta la tasación? Cero: está incluida en todos los planes.
 - ¿Qué incluye la venta? Publicación en portales premium, pre-evaluación de interesados, gestión de visitas y gestión legal hasta la escritura.

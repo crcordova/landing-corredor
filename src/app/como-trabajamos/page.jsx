@@ -22,6 +22,11 @@ const faqs = [
       "Solo el propietario, con tarifa fija. Quien compra o arrienda no paga comisión, por eso llegan más postulantes a tu propiedad.",
   },
   {
+    pregunta: "¿Qué es el cobro de activación?",
+    respuesta:
+      "Es un pago inicial pequeño para empezar a trabajar en tu propiedad: en venta va de 11,9 UF (hogar) a 20,825 UF (industrial) y en arriendo de 2,38 a 4,165 UF, con IVA incluido. Se descuenta de la tarifa total al cierre, así que no es un costo adicional.",
+  },
+  {
     pregunta: "¿Cuánto cuesta la tasación?",
     respuesta:
       "Nada. La tasación está incluida sin costo en todos nuestros planes de corretaje: la calculamos con datos del mercado en tiempo real.",

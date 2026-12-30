@@ -108,7 +108,7 @@ export default function Home() {
       <JsonLd data={jsonLdServicios} />
 
       {/* Hero: foto de Santiago con degradado azul noche, contenido a la izquierda */}
-      <section className="relative min-h-[100dvh] flex items-center overflow-hidden">
+      <section className="relative min-h-dvh flex items-center overflow-hidden">
         <div className="absolute inset-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -233,7 +233,8 @@ export default function Home() {
             ))}
           </div>
           <p className="mt-6 text-xs texto-sec">
-            Valores con IVA incluido. Aplica un valor mínimo de propiedad.
+            Valores con IVA incluido. La activación se descuenta de la tarifa
+            total al cierre. Aplica un valor mínimo de propiedad.
           </p>
         </div>
       </section>
