@@ -1,26 +1,132 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Paleta DopDop: según guía de marca (DopDop guia de estilo web.md) */
+@theme {
+  --color-noche: #040517;
+  --color-celeste: #7a98eb;
+  --color-gris: #a9b4d0;
+  --color-azul-medio: #42568b;
+  --color-azul-profundo: #273157;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-crimson);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --dd-borde: rgba(122, 152, 235, 0.6);
+  --dd-marco: rgba(255, 255, 255, 0.12);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-noche);
+  color: #ffffff;
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  /* Etiqueta pequeña en mayúsculas con línea celeste corta antes */
+  .etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-gris);
+  }
+  .etiqueta::before {
+    content: "";
+    width: 1.5rem;
+    height: 1px;
+    background: var(--color-celeste);
+  }
+
+  /* Palabra destacada en serif cursiva celeste */
+  .destacado {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--color-celeste);
+    letter-spacing: -0.01em;
+  }
+
+  /* Tarjeta: borde fino celeste al 60% y esquinas de 18 px */
+  .tarjeta {
+    background: var(--color-noche);
+    border: 1px solid var(--dd-borde);
+    border-radius: 18px;
+  }
+
+  .tarjeta-compacta {
+    background: var(--color-noche);
+    border: 1px solid var(--dd-marco);
+    border-radius: 18px;
+  }
+
+  /* Botón principal: fondo celeste, texto azul noche */
+  .btn-primario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: var(--color-celeste);
+    color: var(--color-noche);
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 0.875rem 1.75rem;
+    white-space: nowrap;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .btn-primario:hover {
+    opacity: 0.9;
+  }
+  .btn-primario:active {
+    transform: scale(0.98);
+  }
+
+  /* Botón secundario: fondo azul noche, borde celeste, texto blanco */
+  .btn-secundario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: var(--color-noche);
+    border: 1px solid var(--color-celeste);
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 0.875rem 1.75rem;
+    white-space: nowrap;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .btn-secundario:hover {
+    background: rgba(122, 152, 235, 0.1);
+  }
+  .btn-secundario:active {
+    transform: scale(0.98);
+  }
+
+  /* Lista con círculo celeste y visto bueno */
+  .lista-item {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+  .lista-item::before {
+    content: "";
+    flex-shrink: 0;
+    margin-top: 0.5rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--color-celeste);
+  }
+}
+
+/* Texto secundario legible sobre azul noche */
+.texto-sec {
+  color: var(--color-gris);
 }

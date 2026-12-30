@@ -1,429 +1,272 @@
-'use client';
-import React, { useState } from 'react';
-import { Home, Menu, X, Phone, Mail, MapPin, Facebook, Instagram, Linkedin, MessageCircle, Youtube } from 'lucide-react';
+import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
+import Cta from "@/components/Cta";
+import Carrusel from "@/components/Carrusel";
+import { site, precios, pasos, whatsappHref } from "@/lib/site";
+import { todas } from "@/lib/propiedades";
 
-const DopDopLanding = () => {
-  const [menuOpen, setMenuOpen] = useState(false);
-  
-  // Environment variables simulation
-  const WHATSAPP_NUMBER = '56912345678'; // Replace with actual number
-  const EMAIL = 'contacto@dopdop.cl';
-  const PHONE = '+56 9 1234 5678';
-  const ADDRESS = 'Santiago, Chile';
+// Datos estructurados: los cuatro servicios, para buscadores y LLMs.
+const jsonLdServicios = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  itemListElement: [
+    { "@type": "Service", position: 1, name: "Venta de propiedades", provider: { "@type": "RealEstateAgent", name: "DopDop" }, areaServed: "Chile", offers: { "@type": "Offer", priceCurrency: "CLF", price: precios.venta[0].uf, description: "Tarifa fija en UF según tipo de propiedad, IVA incluido" } },
+    { "@type": "Service", position: 2, name: "Arriendo de propiedades", provider: { "@type": "RealEstateAgent", name: "DopDop" }, areaServed: "Chile" },
+    { "@type": "Service", position: 3, name: "Tasación de propiedades", provider: { "@type": "RealEstateAgent", name: "DopDop" }, areaServed: "Chile" },
+    { "@type": "Service", position: 4, name: "Administración de propiedades", provider: { "@type": "RealEstateAgent", name: "DopDop" }, areaServed: "Chile" },
+  ],
+};
 
-  const scrollToSection = (id) => {
-    const element = document.getElementById(id);
-    element?.scrollIntoView({ behavior: 'smooth' });
-    setMenuOpen(false);
-  };
+// Gráfica del problema: la comisión por porcentaje sube con el valor de la
+// propiedad, la tarifa fija se mantiene. CSS puro, sin librerías.
+const barras = [
+  { etiqueta: "Menor valor", comision: 28, fija: 40 },
+  { etiqueta: "Valor medio", comision: 56, fija: 40 },
+  { etiqueta: "Mayor valor", comision: 88, fija: 40 },
+];
 
-  const handleWhatsApp = (message) => {
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
-  };
-
-  const handleEmail = (subject) => {
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`;
-  };
-
-  const navItems = [
-    { id: 'quienes-somos', label: 'Quiénes Somos' },
-    { id: 'venta', label: 'Venta' },
-    { id: 'arriendo', label: 'Arriendo' },
-    { id: 'tasacion', label: 'Tasación' },
-    { id: 'administracion', label: 'Administración' },
-    { id: 'contacto', label: 'Contacto' }
-  ];
-
+function Grafica() {
   return (
-    <div className="min-h-screen bg-white">
-      {/* Header / Navbar */}
-      <header className="fixed top-0 w-full bg-black/95 backdrop-blur-sm z-50 border-b border-gray-800">
-        <div className="container mx-auto px-6 py-4">
-          <div className="flex items-center justify-between">
-            {/* Logo */}
-            <div className="flex items-center space-x-2">
-              <Home className="w-7 h-7" style={{ color: '#010194' }} />
-              <span className="text-white text-2xl font-bold">DopDop</span>
+    <figure className="tarjeta-compacta p-7 md:p-8">
+      <div className="mb-5">
+        <p className="text-lg md:text-xl font-semibold text-white">
+          La tarifa fija no cambia con el precio de venta
+        </p>
+        <p className="mt-1 text-sm texto-sec">
+          La comisión tradicional sí: crece con el valor de tu propiedad.
+        </p>
+      </div>
+      <div className="flex items-end justify-around gap-6 h-72">
+        {barras.map((b) => (
+          <div key={b.etiqueta} className="flex flex-col items-center gap-3 flex-1 max-w-28">
+            <div className="flex items-end gap-2 h-56 w-full justify-center">
+              <div
+                className="w-6 md:w-8 rounded-t-md bg-azul-medio"
+                style={{ height: `${b.comision * 2}px` }}
+                role="img"
+                aria-label={`Comisión por porcentaje, ${b.etiqueta}: barra de altura ${b.comision} de 100`}
+              />
+              <div
+                className="w-6 md:w-8 rounded-t-md bg-celeste"
+                style={{ height: `${b.fija * 2}px` }}
+                role="img"
+                aria-label={`Tarifa fija DopDop, ${b.etiqueta}: barra constante de altura 40 de 100`}
+              />
             </div>
-
-            {/* Desktop Navigation */}
-            <nav className="hidden md:flex items-center space-x-8">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className="text-gray-300 hover:text-white transition-colors duration-200 font-medium"
-                  style={{ ':hover': { color: '#010194' } }}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </nav>
-
-            {/* Mobile Menu Button */}
-            <button
-              className="md:hidden text-white"
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-label="Toggle menu"
-            >
-              {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
+            <p className="text-xs text-gris text-center">{b.etiqueta}</p>
           </div>
+        ))}
+      </div>
+      <figcaption className="mt-5 text-xs text-gris flex flex-col gap-1.5">
+        <span className="flex items-center gap-2">
+          <span className="w-3 h-3 rounded-sm bg-azul-medio inline-block" aria-hidden="true" />
+          Comisión por porcentaje
+          <span className="w-3 h-3 rounded-sm bg-celeste inline-block ml-3" aria-hidden="true" />
+          Tarifa fija
+        </span>
+        <span>Ilustración referencial</span>
+      </figcaption>
+    </figure>
+  );
+}
 
-          {/* Mobile Menu */}
-          {menuOpen && (
-            <div className="md:hidden mt-4 pb-4 border-t border-gray-800 pt-4">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className="block w-full text-left py-3 text-gray-300 hover:text-white transition-colors"
-                >
-                  {item.label}
-                </button>
-              ))}
+const queHacemos = [
+  { tipo: "Hogar", detalle: "Casas y departamentos" },
+  { tipo: "Comercial", detalle: "Oficinas, locales y bodegas" },
+  { tipo: "Industrial", detalle: "Terrenos, sitios e industria" },
+];
+
+const serviciosCards = [
+  {
+    href: "/venta",
+    titulo: "Venta",
+    texto: "Publicamos tu propiedad, filtramos interesados y acompañamos la escritura con tarifa fija.",
+  },
+  {
+    href: "/arriendo",
+    titulo: "Arriendo",
+    texto: "Encontramos al arrendatario ideal. Sin comisión para quien arrienda: más postulantes para elegir.",
+  },
+  {
+    href: "/tasacion",
+    titulo: "Tasación",
+    texto: "Calculamos el precio óptimo con datos del mercado en tiempo real. Incluida en todos los planes.",
+  },
+  {
+    href: "/administracion",
+    titulo: "Administración",
+    texto: "Cobros automatizados, gestión de incidencias y seguimiento digital por UF fija mensual.",
+  },
+];
+
+// Catálogo: propiedades disponibles, desde el índice local (v2: R2).
+const propiedades = todas();
+
+export default function Home() {
+  return (
+    <>
+      <JsonLd data={jsonLdServicios} />
+
+      {/* Hero: foto de Santiago con degradado azul noche, contenido a la izquierda */}
+      <section className="relative min-h-[100dvh] flex items-center overflow-hidden">
+        <div className="absolute inset-0">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/santiago-portada.jpg"
+            alt="Vista de Santiago de Chile al atardecer, ciudad donde opera DopDop"
+            className="w-full h-full object-cover"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(100deg, rgba(4,5,23,0.96) 0%, rgba(4,5,23,0.82) 45%, rgba(4,5,23,0.35) 100%)",
+            }}
+          />
+        </div>
+        <div className="relative mx-auto max-w-7xl px-6 pt-24 pb-20">
+          <p className="etiqueta mb-6">{site.tagline}</p>
+          <h1 className="text-5xl md:text-7xl font-semibold tracking-tight leading-[1.08] max-w-3xl">
+            No pagues{" "}
+            <span className="destacado leading-[1.1]">de más</span>.
+          </h1>
+          <p className="mt-6 text-lg md:text-xl text-gris max-w-xl leading-relaxed">
+            Vendemos y arrendamos tu propiedad con tarifa fija en UF. Sin
+            comisiones por porcentaje.
+          </p>
+          <div className="mt-9 flex flex-col sm:flex-row gap-4">
+            <a
+              href={whatsappHref("Hola, quiero conversar sobre mi propiedad")}
+              target="_blank"
+              rel="noopener"
+              className="btn-primario"
+            >
+              Conversa con nosotros
+            </a>
+            <Link href="/como-trabajamos" className="btn-secundario">
+              Cómo trabajamos
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* El problema: texto a la izquierda, gráfica a la derecha */}
+      <section className="border-t border-white/10">
+        <div className="mx-auto max-w-7xl px-6 py-24 md:py-32 grid gap-12 lg:grid-cols-2 items-center">
+          <div>
+            <p className="etiqueta mb-6">El problema</p>
+            <h2 className="text-3xl md:text-5xl font-semibold tracking-tight leading-[1.15] pb-1">
+              Las comisiones por porcentaje <span className="destacado">suben</span> mientras más vale tu propiedad.
+            </h2>
+            <p className="mt-6 texto-sec leading-relaxed max-w-xl">
+              En el modelo tradicional, la corredora cobra un porcentaje del
+              valor de tu propiedad. Si tu propiedad vale más, la comisión sube
+              sin que el trabajo cambie. En DopDop el esfuerzo es el mismo, así
+              que el precio también: una tarifa fija en UF, con IVA incluido.
+            </p>
+          </div>
+          <Grafica />
+        </div>
+      </section>
+
+      {/* Qué hacemos: filas a lo ancho, como el carrusel de Instagram */}
+      <section className="border-t border-white/10">
+        <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
+          <p className="etiqueta mb-6">Qué hacemos</p>
+          <h2 className="text-3xl md:text-5xl font-semibold tracking-tight leading-[1.15] pb-1 max-w-2xl">
+            <span className="destacado leading-[1.1]">Vendemos y arrendamos</span> tu propiedad.
+          </h2>
+          <div className="mt-12 divide-y divide-white/10 border-y border-white/10">
+            {queHacemos.map((q) => (
+              <div key={q.tipo} className="flex items-center justify-between gap-6 py-8">
+                <p className="text-2xl md:text-3xl font-semibold tracking-tight">{q.tipo}</p>
+                <p className="texto-sec text-right">{q.detalle}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Cómo trabajamos: cuatro pasos en grilla */}
+      <section className="border-t border-white/10">
+        <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
+          <p className="etiqueta mb-6">Cómo funciona</p>
+          <h2 className="text-3xl md:text-5xl font-semibold tracking-tight leading-[1.15] pb-1 max-w-2xl">
+            Así trabajamos, en <span className="destacado leading-[1.1]">4 pasos</span>.
+          </h2>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2">
+            {pasos.map((paso) => (
+              <div key={paso.n} className="tarjeta-compacta p-8 flex gap-6">
+                <span className="font-serif italic text-5xl text-celeste leading-none" aria-hidden="true">
+                  {paso.n}
+                </span>
+                <div>
+                  <h3 className="text-xl font-semibold">{paso.titulo}</h3>
+                  <p className="mt-2 texto-sec leading-relaxed">{paso.texto}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Servicios: cuatro tarjetas con enlace a cada página */}
+      <section className="border-t border-white/10">
+        <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
+          <p className="etiqueta mb-6">Nuestros servicios</p>
+          <h2 className="text-3xl md:text-5xl font-semibold tracking-tight leading-[1.15] pb-1 max-w-2xl">
+            Precio fijo, <span className="destacado leading-[1.1]">sin sorpresas</span>.
+          </h2>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {serviciosCards.map((s) => (
+              <Link
+                key={s.href}
+                href={s.href}
+                className="tarjeta-compacta p-7 flex flex-col transition-colors hover:border-celeste group"
+              >
+                <h3 className="text-xl font-semibold text-white group-hover:text-celeste transition-colors">
+                  {s.titulo}
+                </h3>
+                <p className="mt-3 text-sm texto-sec leading-relaxed flex-1">{s.texto}</p>
+                <span className="mt-5 text-sm text-celeste font-medium">Ver servicio</span>
+              </Link>
+            ))}
+          </div>
+          <p className="mt-6 text-xs texto-sec">
+            Valores con IVA incluido. Aplica un valor mínimo de propiedad.
+          </p>
+        </div>
+      </section>
+
+      {/* Catálogo: carrusel de propiedades disponibles (vacío hasta cargar el índice) */}
+      <section className="border-t border-white/10">
+        <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
+          <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
+            <div>
+              <p className="etiqueta mb-6">Catálogo</p>
+              <h2 className="text-3xl md:text-5xl font-semibold tracking-tight leading-[1.15] pb-1 max-w-2xl">
+                Propiedades <span className="destacado leading-[1.1]">disponibles</span>.
+              </h2>
+            </div>
+            <Link href="/catalogo" className="btn-secundario">
+              Ver catálogo
+            </Link>
+          </div>
+          {propiedades.length > 0 ? (
+            <Carrusel propiedades={propiedades} />
+          ) : (
+            <div className="tarjeta-compacta p-12 text-center">
+              <p className="text-xl font-semibold">El catálogo está en preparación</p>
+              <p className="mt-3 texto-sec max-w-xl mx-auto leading-relaxed">
+                Pronto publicaremos aquí las propiedades disponibles para venta
+                y arriendo.
+              </p>
             </div>
           )}
         </div>
-      </header>
-
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-        {/* Background Image with Gradient Overlay */}
-        <div className="absolute inset-0 z-0">
-          <img
-            // src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1920&q=80"
-            src="/santiago-portada.jpg"
-            alt="Modern house"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-linear-to-r from-black/80 via-black/60 to-transparent"></div>
-          <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, rgba(1,1,148,0.3) 0%, rgba(0,0,0,0.7) 100%)' }}></div>
-        </div>
-
-        {/* Hero Content */}
-        <div className="container mx-auto px-6 z-10 text-white">
-          <div className="max-w-3xl">
-            <h1 className="text-6xl md:text-8xl font-bold mb-4">DopDop</h1>
-            <h2 className="text-3xl md:text-5xl font-light mb-8" >
-              Don't OverPay / No Pagues de más
-            </h2>
-            <p className="text-xl md:text-2xl text-gray-200 leading-relaxed">
-              Nuestro compromiso principal es proteger tu patrimonio a través de la eficiencia
-            </p>
-          </div>
-        </div>
       </section>
 
-      {/* Quiénes Somos */}
-      <section id="quienes-somos" className="py-20 bg-white">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-4xl md:text-5xl font-bold mb-8 text-black">¿Quiénes somos?</h2>
-            <p className="text-lg md:text-xl text-gray-700 leading-relaxed">
-              Somos la primera corredora de propiedades Low-Cost de Chile. Nacimos para terminar con las comisiones del 2%, 10% y 50% que hoy no tienen justificación técnica. En DopDop utilizamos tecnología de vanguardia para eliminar ineficiencias y traspasar ese ahorro directamente a nuestros clientes. <span className="font-bold">No cobramos barato, cobramos lo justo.</span>
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Nuestros Servicios Title */}
-      <section className="py-12 bg-gray-50">
-        <div className="container mx-auto px-6 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold text-black">Nuestros Servicios</h2>
-        </div>
-      </section>
-
-      {/* Venta */}
-      <section id="venta" className="py-20 bg-white">
-        <div className="container mx-auto px-6">
-          <div className="max-w-5xl mx-auto">
-            <h3 className="text-3xl md:text-4xl font-bold mb-8" style={{ color: '#010194' }}>
-              Venta de Propiedades (Plan Propiedades)
-            </h3>
-            
-            <div className="space-y-4 mb-8">
-              <ServiceItem text="Publicación en portales premium: Tu propiedad donde todos la buscan." />
-              <ServiceItem text="Selección de interesados: Filtramos a los compradores reales mediante pre-evaluación comercial." />
-              <ServiceItem text="Gestión legal completa: Redacción de promesas y acompañamiento hasta la escritura." />
-              <ServiceItem text="Costo: 60 UF (Precio único) sin importar el valor de la propiedad." />
-              <ServiceItem text="Beneficio DopDop: 0% de comisión para quien compra. (Esto acelera tu venta)." />
-              <ServiceItem text="Nuestros valores incluyen IVA" bold />
-            </div>
-
-            <div className="bg-linear-to-r from-blue-50 to-blue-100 border-l-4 p-6 mb-8 rounded-r-lg" style={{ borderLeftColor: '#010194' }}>
-              <p className="text-lg font-semibold text-gray-800">
-                En una propiedad de 5.000 UF, ahorras 40 UF con nosotros comparado con el 2% tradicional
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-4">
-              <button
-                onClick={() => handleWhatsApp('Hola, me interesa el Plan de Venta de Propiedades')}
-                className="flex items-center justify-center gap-2 px-8 py-4 text-white font-semibold rounded-lg hover:opacity-90 transition-opacity"
-                style={{ backgroundColor: '#010194' }}
-              >
-                <MessageCircle className="w-5 h-5" />
-                Contactar por WhatsApp
-              </button>
-              <button
-                onClick={() => handleEmail('Consulta: Plan de Venta de Propiedades')}
-                className="flex items-center justify-center gap-2 px-8 py-4 bg-black text-white font-semibold rounded-lg hover:bg-gray-800 transition-colors"
-              >
-                <Mail className="w-5 h-5" />
-                Enviar Email
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Arriendo */}
-      <section id="arriendo" className="py-20 bg-gray-50">
-        <div className="container mx-auto px-6">
-          <div className="max-w-5xl mx-auto">
-            <h3 className="text-3xl md:text-4xl font-bold mb-6" style={{ color: '#010194' }}>
-              Arriendo de Propiedades
-            </h3>
-            <p className="text-xl text-gray-700 mb-8">
-              Encontramos al arrendatario ideal de forma rápida y segura.
-            </p>
-            
-            <div className="space-y-4 mb-8">
-              <ServiceItem text="Evaluación de riesgo: Análisis exhaustivo de antecedentes financieros y comerciales." />
-              <ServiceItem text="Contratos digitales: Agilidad y respaldo legal en cada firma." />
-              <ServiceItem text="Costo: 15 UF (Precio único)." />
-              <ServiceItem text="Beneficio DopDop: 0 ($/UF) de comisión para quien arrienda. (Tendrás tres veces más postulantes para elegir al mejor)." />
-              <ServiceItem text="Nuestros valores incluyen IVA." bold />
-            </div>
-
-            <div className="bg-linear-to-r from-blue-50 to-blue-100 border-l-4 p-6 mb-8 rounded-r-lg" style={{ borderLeftColor: '#010194' }}>
-              <p className="text-lg font-semibold text-gray-800">
-                Al no cobrar comisión al arrendatario, atraemos a 3 veces más interesados. Esto te permite ser mucho más exigente en la evaluación de antecedentes y encontrar al arrendatario ideal más rápido.
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-4">
-              <button
-                onClick={() => handleWhatsApp('Hola, me interesa el Plan de Arriendo')}
-                className="flex items-center justify-center gap-2 px-8 py-4 text-white font-semibold rounded-lg hover:opacity-90 transition-opacity"
-                style={{ backgroundColor: '#010194' }}
-              >
-                <MessageCircle className="w-5 h-5" />
-                Contactar por WhatsApp
-              </button>
-              <button
-                onClick={() => handleEmail('Consulta: Plan de Arriendo')}
-                className="flex items-center justify-center gap-2 px-8 py-4 bg-black text-white font-semibold rounded-lg hover:bg-gray-800 transition-colors"
-              >
-                <Mail className="w-5 h-5" />
-                Enviar Email
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Tasación */}
-      <section id="tasacion" className="py-20 bg-white">
-        <div className="container mx-auto px-6">
-          <div className="max-w-5xl mx-auto">
-            <h3 className="text-3xl md:text-4xl font-bold mb-6" style={{ color: '#010194' }}>
-              Tasación Inteligente
-            </h3>
-            <p className="text-xl text-gray-700 mb-8">
-              No adivinamos el precio, lo calculamos con datos.
-            </p>
-            
-            <div className="space-y-4 mb-8">
-              <ServiceItem text="Utilizamos algoritmos de Inteligencia Artificial para analizar el mercado en tiempo real." />
-              <ServiceItem text="Obtén el precio óptimo para vender o arrendar rápido, sin perder dinero." />
-              <ServiceItem text="Incluido gratis en todos nuestros planes de corretaje." />
-              <ServiceItem text="Nuestros valores incluyen IVA." bold />
-            </div>
-
-            <div className="bg-linear-to-r from-blue-50 to-blue-100 border-l-4 p-6 rounded-r-lg" style={{ borderLeftColor: '#010194' }}>
-              <p className="text-lg font-semibold text-gray-800">
-                No adivinamos el precio de tu propiedad. Usamos tecnología para encontrar el 'sweet spot' (punto óptimo) que maximiza tu ganancia sin castigar la velocidad de cierre.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Administración */}
-      <section id="administracion" className="py-20 bg-gray-50">
-        <div className="container mx-auto px-6">
-          <div className="max-w-5xl mx-auto">
-            <h3 className="text-3xl md:text-4xl font-bold mb-6" style={{ color: '#010194' }}>
-              Administración de Propiedades
-            </h3>
-            <p className="text-xl text-gray-700 mb-8">
-              Libérate de las tareas operativas y asegura tu rentabilidad con un costo fijo.
-            </p>
-            
-            <div className="space-y-4 mb-8">
-              <ServiceItem text="Recaudación puntual: Gestión automatizada de cobros para que recibas tu dinero sin retrasos." />
-              <ServiceItem text="Gestión de incidencias: Filtramos y resolvemos problemas de mantenimiento con técnicos verificados sin sobreprecio." />
-              <ServiceItem text="Seguimiento Digital: Acceso a un dashboard donde puedes ver el estado de tus pagos y documentos 24/7." />
-              <ServiceItem text="Protección Legal: Asesoría constante para renovaciones, reajustes de IPC y términos de contrato." />
-              <ServiceItem text="Costo: 1,5 UF (Precio único mensual)." />
-              <ServiceItem text="Beneficio DopDop: Sin porcentajes variables. Si sube el valor de tu arriendo, tu costo de administración se mantiene fijo." />
-              <ServiceItem text="Nuestros valores incluyen IVA." bold />
-            </div>
-
-            <div className="bg-linear-to-r from-blue-50 to-blue-100 border-l-4 p-6 mb-8 rounded-r-lg" style={{ borderLeftColor: '#010194' }}>
-              <p className="text-lg font-semibold text-gray-800">
-                ¿Por qué pagar más si tu propiedad vale más? En el modelo tradicional, si tu arriendo sube, tu corredor gana más. En DopDop el esfuerzo es el mismo, por eso el precio es el mismo: 1,5 UF siempre. Sin porcentajes, sin sorpresas.
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-4">
-              <button
-                onClick={() => handleWhatsApp('Hola, me interesa el Plan de Administración')}
-                className="flex items-center justify-center gap-2 px-8 py-4 text-white font-semibold rounded-lg hover:opacity-90 transition-opacity"
-                style={{ backgroundColor: '#010194' }}
-              >
-                <MessageCircle className="w-5 h-5" />
-                Contactar por WhatsApp
-              </button>
-              <button
-                onClick={() => handleEmail('Consulta: Plan de Administración')}
-                className="flex items-center justify-center gap-2 px-8 py-4 bg-black text-white font-semibold rounded-lg hover:bg-gray-800 transition-colors"
-              >
-                <Mail className="w-5 h-5" />
-                Enviar Email
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Contacto */}
-      <section id="contacto" className="py-20 bg-white">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-4xl md:text-5xl font-bold mb-8 text-black">Contacto</h2>
-            <p className="text-lg md:text-xl text-gray-700 leading-relaxed mb-12">
-              Nuestro compromiso principal es proteger tu patrimonio a través de la eficiencia. Transformamos la experiencia de venta y arriendo en un proceso justo, transparente y moderno, eliminando comisiones excesivas para que el valor de tu propiedad se quede donde siempre debió estar: en tus manos.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button
-                onClick={() => handleWhatsApp('Hola, me gustaría obtener más información sobre DopDop')}
-                className="flex items-center justify-center gap-2 px-8 py-4 text-white font-semibold rounded-lg hover:opacity-90 transition-opacity"
-                style={{ backgroundColor: '#010194' }}
-              >
-                <MessageCircle className="w-5 h-5" />
-                Conversemos por WhatsApp
-              </button>
-              <button
-                onClick={() => handleEmail('Consulta General')}
-                className="flex items-center justify-center gap-2 px-8 py-4 bg-black text-white font-semibold rounded-lg hover:bg-gray-800 transition-colors"
-              >
-                <Mail className="w-5 h-5" />
-                Escríbenos un Email
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="bg-slate-950 text-gray-400 py-12">
-        <div className="container mx-auto px-6">
-          <div className="grid md:grid-cols-4 gap-8 mb-8">
-            {/* About */}
-            <div>
-              <div className="flex items-center space-x-2 mb-4">
-                <Home className="w-6 h-6 text-blue-400" />
-                <span className="text-white text-lg font-bold">DopDop</span>
-              </div>
-              <p className="text-sm leading-relaxed">
-                Nuestro compromiso es devolverle el control al propietario. Redefinimos la experiencia inmobiliaria combinando tecnología de vanguardia con un modelo de costo fijo, asegurando que cada transacción sea un paso hacia adelante en tu rentabilidad, sin letras chicas ni cobros injustificados.
-              </p>
-            </div>
-
-            {/* Servicios */}
-            <div>
-              <h4 className="text-white font-bold mb-4">Servicios</h4>
-              <ul className="space-y-2">
-                {['Venta', 'Arriendo', 'Tasación', 'Administración'].map((service) => (
-                  <li key={service}>
-                    <button
-                      onClick={() => scrollToSection(service.toLowerCase())}
-                      className="hover:text-white transition-colors text-left"
-                    >
-                      {service}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Contacto */}
-            <div>
-              <h4 className="text-white font-bold mb-4">Contacto</h4>
-              <ul className="space-y-3">
-                <li className="flex items-center gap-2">
-                  <Mail className="w-4 h-4" />
-                  <a href={`mailto:${EMAIL}`} className="hover:text-white transition-colors">
-                    {EMAIL}
-                  </a>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Phone className="w-4 h-4" />
-                  <span>{PHONE}</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <MapPin className="w-4 h-4" />
-                  <span>{ADDRESS}</span>
-                </li>
-              </ul>
-            </div>
-
-            {/* Redes Sociales */}
-            <div>
-              <h4 className="text-white font-bold mb-4">Síguenos en:</h4>
-              <div className="flex flex-wrap gap-4">
-                <a href="#" className="hover:text-white transition-colors" aria-label="Facebook">
-                  <Facebook className="w-6 h-6" />
-                </a>
-                <a href="#" className="hover:text-white transition-colors" aria-label="Instagram">
-                  <Instagram className="w-6 h-6" />
-                </a>
-                <a href="#" className="hover:text-white transition-colors" aria-label="LinkedIn">
-                  <Linkedin className="w-6 h-6" />
-                </a>
-                <a href={`https://wa.me/${WHATSAPP_NUMBER}`} className="hover:text-white transition-colors" aria-label="WhatsApp">
-                  <MessageCircle className="w-6 h-6" />
-                </a>
-                <a href="#" className="hover:text-white transition-colors" aria-label="YouTube">
-                  <Youtube className="w-6 h-6" />
-                </a>
-                <a href="#" className="hover:text-white transition-colors" aria-label="TikTok">
-                  <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="border-t border-gray-800 pt-8 text-center text-sm">
-            <p>&copy; {new Date().getFullYear()} DopDop. Todos los derechos reservados.</p>
-          </div>
-        </div>
-      </footer>
-    </div>
+      <Cta mensaje="Hola, quiero conversar sobre mi propiedad" />
+    </>
   );
-};
-
-const ServiceItem = ({ text, bold = false }) => (
-  <div className="flex items-start gap-3">
-    <span className="text-green-500 mt-1">✓</span>
-    <p className={`text-gray-700 ${bold ? 'font-semibold' : ''}`}>{text}</p>
-  </div>
-);
-
-export default DopDopLanding;
+}
